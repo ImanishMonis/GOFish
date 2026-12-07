@@ -14,4 +14,12 @@ python -m gofish.tools.export_splat_ply \
 
 
 ### convert checkpoint to mesh 
-python mesh.py --checkpoint /cache/s49imoni/runs/gofish_v2/ours_30000/ckpt_30000.pt --out /cache/s49imoni/runs/gofish_v2/mesh
+python mesh.py --checkpoint /cache/s49imoni/runs/gofish_v2/ours_30000/ckpt_30000.pt --out /cache/s49imoni/runs/gofish_v2/
+
+
+# December: render the held-out views (fast renderer)
+python render.py --checkpoint $RUNS/dec_gofish_v1/ckpt_last.pt --out $RUNS/dec_gofish_v1/heldout
+
+# Same, with the exact renderer, plus PSNR/SSIM/LPIPS in heldout_exact/metrics.json
+python render.py --checkpoint $RUNS/dec_gofish_v1/ckpt_last.pt --out $RUNS/dec_gofish_v1/heldout_exact \
+    --renderer exact --metrics

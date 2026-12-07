@@ -77,7 +77,30 @@ python -m gofish.tools.prepare_scene \
 It never modifies the source. It copies `sparse/0`, downsamples every registered image
 (bicubic, JPEG quality 95, EXIF kept) and every mask (nearest neighbour, 0/255), and puts
 each mask next to its image. It reports images that have no mask. It takes about 5 seconds
-for 1,568 images. `--masks-dir` sets a different mask folder name.
+for 1,568 images.
+
+**Other layouts.** Options for when the files don't sit where the COLMAP names say:
+
+| Option | Meaning |
+|---|---|
+| `--images-dir DIR` | folder inside `--source` that the COLMAP image names are relative to |
+| `--masks-dir DIR` | mask folder inside `--source` (default `masks`) |
+| `--mask-ext .jpg` | mask file extension (default `.png`). JPEG masks are thresholded at 127. |
+| `--strip-prefix t3_` | prefix that COLMAP's file names have but the files on disk don't |
+
+Example: the December scene. COLMAP names are `cam0/t3_<stamp>.jpg`, the images are
+`dec/sampled_rotated_frames/cam0/<stamp>.jpg` and the masks are `dec/masks_sam3_clean/cam0/<stamp>.jpg`:
+
+```bash
+python -m gofish.tools.prepare_scene \
+    --source /cache/s49imoni/data/sfm_december_in_july \
+    --target /cache/s49imoni/data/sfm_december_in_july_gofish --factor 2 \
+    --images-dir dec/sampled_rotated_frames --masks-dir dec/masks_sam3_clean \
+    --mask-ext .jpg --strip-prefix t3_
+```
+
+The output always uses the COLMAP names (`images_2/cam0/t3_<stamp>.jpg` + `t3_<stamp>_mask.png`),
+because that's what the loader looks up.
 
 **Resolution:** the 1472×1440 originals at `--factor 2` become 736×720. That is the setting
 tested on this 8 GB GPU (~2.9 GB GPU memory at peak). Full resolution (`--factor 1`) is
